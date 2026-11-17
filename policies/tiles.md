@@ -71,7 +71,7 @@ Other subdomains or hostnames may be slower or withdrawn without notice. We cann
   Browsers will use the browser's default `User-Agent`.
 * Do **not** use a library default `User-Agent`, and never impersonate another app or a browser.
 * If your platform automatically sets an **`X-Requested-With`** header with an app ID, that is acceptable, but a proper `User-Agent` is still recommended.
-* **Referer (web only):** Browsers are expected to send a valid `Referer` header. Native apps usually do not have a referer, this is ok.
+* **Referer:** Websites must send an accurate `Referer` header. Native apps must not send a `Referer`.
 * **Referrer-Policy (web only):** Do not set a restrictive Referrer-Policy that prevents the `Referer` header being sent on requests to tile.openstreetmap.org.
 
 ### 3.2 Caching
@@ -152,7 +152,13 @@ We may try to contact you (for example, via your `User-Agent` or public contact 
 
 ## 8. Support
 
-We are a small team of mostly volunteers. Do not contact us for integration support for specific map libraries; please consult your library's documentation. We do not review websites or apps in advance. If you are encountering blocked tiles you should reproduce them with curl and compare the headers you are sending against the policy but we cannot do this for you.
+We are a small team of mostly volunteers. Do not contact us for integration support for specific map libraries; please consult your library's documentation. We do not review websites or apps in advance or troubleshoot individual integrations.
+
+If your tile requests are blocked, **you must verify the headers your deployed website or released app actually sends to the tile service**. Use your browser's Network panel or your app's network debugging tools to inspect an outgoing tile request from the affected version. If a proxy forwards the request, inspect the headers it sends onwards. For a website, check the `Referer` header. For an app, check the `User-Agent` header. Confirm that the value identifies your website or app and complies with this policy. Reading your source code or configuration alone is insufficient. Please carry out this check yourself. We cannot inspect your requests for you or tell you which headers your app sends.
+
+If the blocked website does not display the required OpenStreetMap attribution, add the attribution and check whether the website is listed in the [tile attribution issues list](https://github.com/openstreetmap/tile-attribution/issues). If you find an issue for your website, comment there to confirm that the attribution has been added and request that the block be reviewed.
+
+If the headers and attribution appear correct, check the published [tile usage logs](https://planet.openstreetmap.org/tile_logs/) for the days before the block, using the hosts file for websites or the apps file for applications. We very rarely block correctly identified websites or apps, except where exceptionally heavy usage places a strain on our resources. If yours was not among the highest-volume users, incorrect or misleading request headers are by far the most likely cause of the block.
 
 ## 9. Alternatives: OSM-derived services, vector tiles, and self-hosting
 
